@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan stołów weselnych</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.result {
+    margin-top: 20px;
+}
+
+.guest {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.guest:hover {
+    background: #f0f0f0;
+}
+
+.card {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.name {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.table-number {
+    font-size: 40px;
+    color: #2563eb;
+    margin-top: 10px;
+}
+
+.seat {
+    margin-top: 10px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Znajdź swoje miejsce</h1>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Wpisz imię i nazwisko..."
+        autocomplete="off">
+
+    <div id="results" class="result"></div>
+
+    <div id="selected"></div>
+</div>
+
+<script>
+
+const guests = [
+
+    {
+        name: "Jan Kowalski",
+        table: "1",
+        seat: "3"
+    },
+
+    {
+        name: "Anna Nowak",
+        table: "1",
+        seat: "4"
+    },
+
+    {
+        name: "Hubert Wiśniewski",
+        table: "5",
+        seat: "2"
+    }
+
+    // DODAJ KOLEJNYCH GOŚCI TUTAJ
+
+];
+
+const searchInput = document.getElementById('search');
+const resultsDiv = document.getElementById('results');
+const selectedDiv = document.getElementById('selected');
+
+searchInput.addEventListener('input', function() {
+
+    const value = this.value.toLowerCase().trim();
+
+    resultsDiv.innerHTML = '';
+    selectedDiv.innerHTML = '';
+
+    if(value.length < 1) return;
+
+    const matches = guests.filter(g =>
+        g.name.toLowerCase().includes(value)
+    );
+
+    matches.slice(0, 20).forEach(guest => {
+
+        const div = document.createElement('div');
+        div.className = 'guest';
+
+        div.textContent = guest.name;
+
+        div.onclick = () => {
+
+            selectedDiv.innerHTML = `
+                <div class="card">
+                    <div class="name">${guest.name}</div>
+
+                    <p>Twoje miejsce znajduje się przy stoliku:</p>
+
+                    <div class="table-number">
+                        ${guest.table}
+                    </div>
+
+                    <div class="seat">
+                        Miejsce: ${guest.seat}
+                    </div>
+                </div>
+            `;
+        };
+
+        resultsDiv.appendChild(div);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
